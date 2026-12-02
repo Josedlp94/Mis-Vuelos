@@ -760,10 +760,9 @@ function renderStats(){
       if(f.km>longest)longest=f.km;
       if(f.airline)airlines[f.airline]=(airlines[f.airline]||0)+1;
     });
-    const fdates=filtered.map(f=>f.date).sort();
-    let months=1;
-    if(fdates.length>1){const f0=new Date(fdates[0]),fL=new Date(fdates[fdates.length-1]);months=((fL.getFullYear()-f0.getFullYear())*12)+(fL.getMonth()-f0.getMonth())+1;}
-    document.getElementById('s-avg-month').textContent=(filtered.length/Math.max(1,months)).toFixed(1);
+    const totalFilteredFlights=filtered.reduce((s,f)=>s+(f.tripType==='RT'?2:1),0);
+    const activeMonths=byMonthF.filter(v=>v>0).length||1;
+    document.getElementById('s-avg-month').textContent=(totalFilteredFlights/activeMonths).toFixed(1);
     document.getElementById('s-top-month').textContent=MONTHS[byMonthF.indexOf(Math.max(...byMonthF))];
     document.getElementById('s-longest').textContent=longest?longest.toLocaleString()+' km':'—';
     const ta=Object.entries(airlines).sort((a,b)=>b[1]-a[1])[0];

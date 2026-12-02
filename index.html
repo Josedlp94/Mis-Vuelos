@@ -259,10 +259,12 @@ input:focus{border-color:#1a1a1a}
       <div style="font-size:12px;color:#999;margin-top:8px" id="s-filter-label">mostrando todos los vuelos</div>
     </div>
     <div class="grid2" style="margin-bottom:12px">
+      <div class="metric"><div class="metric-label">vuelos del periodo</div><div class="metric-val" id="s-total-period">—</div></div>
+      <div class="metric"><div class="metric-label">km del periodo</div><div class="metric-val" id="s-km-period" style="font-size:16px">—</div></div>
       <div class="metric"><div class="metric-label">vuelos/mes</div><div class="metric-val" id="s-avg-month">—</div></div>
       <div class="metric"><div class="metric-label">mes más activo</div><div class="metric-val" id="s-top-month">—</div></div>
-      <div class="metric"><div class="metric-label">vuelo más largo</div><div class="metric-val" id="s-longest" style="font-size:16px">—</div></div>
       <div class="metric"><div class="metric-label">aerolínea fav.</div><div class="metric-val" id="s-airline" style="font-size:16px">—</div></div>
+      <div class="metric"><div class="metric-label">destino favorito</div><div class="metric-val" id="s-top-dest" style="font-size:16px">—</div></div>
     </div>
     <div class="card"><h3>Vuelos por año <span style="font-size:11px;font-weight:400;color:#999">histórico total</span></h3><div id="by-year"><div class="empty">sin datos aún</div></div></div>
     <div class="card"><h3>Vuelos por mes <span style="font-size:11px;font-weight:400;color:#999">histórico total</span></h3><div id="by-month"><div class="empty">sin datos aún</div></div></div>
@@ -721,7 +723,7 @@ function clearDateFilter(){
 
 function renderStats(){
   if(!flights.length){
-    ['s-avg-month','s-top-month','s-longest','s-airline'].forEach(id=>{document.getElementById(id).textContent='—';});
+    ['s-total-period','s-km-period','s-avg-month','s-top-month','s-airline','s-top-dest'].forEach(id=>{document.getElementById(id).textContent='—';});
     document.getElementById('by-year').innerHTML='<div class="empty">sin datos aún</div>';
     document.getElementById('by-month').innerHTML='<div class="empty">sin datos aún</div>';
     return;
@@ -750,15 +752,16 @@ function renderStats(){
 
   // metrics from filtered
   if(!filtered.length){
-    ['s-avg-month','s-top-month','s-longest','s-airline'].forEach(id=>{document.getElementById(id).textContent='—';});
+    ['s-total-period','s-km-period','s-avg-month','s-top-month','s-airline','s-top-dest'].forEach(id=>{document.getElementById(id).textContent='—';});
   } else {
-    const byMonthF=new Array(12).fill(0);let longest=0;const airlines={};
+    const byMonthF=new Array(12).fill(0);const airlines={};const dests={};let kmPeriod=0;
     filtered.forEach(f=>{
       const mo=parseInt(f.date.slice(5,7))-1;
       const fc=f.tripType==='RT'?2:1;
       if(mo>=0&&mo<12)byMonthF[mo]+=fc;
-      if(f.km>longest)longest=f.km;
       if(f.airline)airlines[f.airline]=(airlines[f.airline]||0)+1;
+      if(f.dest)dests[f.dest]=(dests[f.dest]||0)+1;
+      if(f.km)kmPeriod+=f.km;
     });
     const totalFilteredFlights=filtered.reduce((s,f)=>s+(f.tripType==='RT'?2:1),0);
     let rangeMonths=1;
@@ -770,11 +773,14 @@ function renderStats(){
       const d0=new Date(fdates[0]+'T12:00:00'),d1=new Date(fdates[fdates.length-1]+'T12:00:00');
       rangeMonths=((d1.getFullYear()-d0.getFullYear())*12)+(d1.getMonth()-d0.getMonth())+1;
     }
+    document.getElementById('s-total-period').textContent=totalFilteredFlights;
+    document.getElementById('s-km-period').textContent=kmPeriod?kmPeriod.toLocaleString()+' km':'—';
     document.getElementById('s-avg-month').textContent=(totalFilteredFlights/Math.max(1,rangeMonths)).toFixed(1);
     document.getElementById('s-top-month').textContent=MONTHS[byMonthF.indexOf(Math.max(...byMonthF))];
-    document.getElementById('s-longest').textContent=longest?longest.toLocaleString()+' km':'—';
     const ta=Object.entries(airlines).sort((a,b)=>b[1]-a[1])[0];
     document.getElementById('s-airline').textContent=ta?ta[0]:'—';
+    const td=Object.entries(dests).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('s-top-dest').textContent=td?td[0]:'—';
   }
 
   // historical charts — always use ALL flights

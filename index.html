@@ -808,7 +808,7 @@ function renderDashboardFlights(){
   const count=document.getElementById('mv-count-dash');
   if(!el)return;
   const sorted=[...flights].sort((a,b)=>b.date.localeCompare(a.date));
-  if(count)count.textContent=sorted.length+' vuelo'+(sorted.length!==1?'s':'');
+  if(count)count.textContent=sorted.length+' registro'+(sorted.length!==1?'s':'');
   if(!sorted.length){el.innerHTML='<div style="text-align:center;padding:2rem;color:#bbb;font-size:13px">Aún no hay vuelos registrados</div>';return;}
   el.innerHTML=sorted.map(f=>`
     <div style="padding:12px 0;border-bottom:1px solid #f0f0ec;display:flex;align-items:flex-start;gap:10px">

@@ -160,6 +160,10 @@ input:focus{border-color:#1a1a1a}
       <div class="metric"><div class="metric-label">kilómetros</div><div class="metric-val" id="d-km">0</div></div>
       <div class="metric"><div class="metric-label">Vueltas Tierra</div><div class="metric-val" id="d-earth">0</div><div class="metric-sub">40,075 km c/u</div></div>
     </div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div><h3 style="margin:0 0 2px">Wrap up</h3><div style="font-size:12px;color:#999">Tu año en vuelos, listo para compartir</div></div>
+      <button onclick="openWrap()" style="background:#1a1a1a;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;white-space:nowrap">Ver wrap up</button>
+    </div>
     <div class="card"><h3>Próximo logro</h3><div id="next-milestone-dash"><div class="empty" style="padding:.5rem">agrega vuelos para ver tu progreso</div></div></div>
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem">
@@ -270,6 +274,17 @@ input:focus{border-color:#1a1a1a}
     <div class="card"><h3>Vuelos por mes <span style="font-size:11px;font-weight:400;color:#999">histórico total</span></h3><div id="by-month"><div class="empty">sin datos aún</div></div></div>
   </div>
 </div>
+</div>
+
+<div id="wrap-modal" style="display:none;position:fixed;inset:0;background:rgba(10,15,13,.94);z-index:1000;overflow:auto;padding:16px">
+  <div style="max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:center">
+    <div style="display:flex;gap:8px;width:100%;align-items:center;justify-content:space-between">
+      <select id="wrap-year" onchange="drawWrap()" style="font-size:14px;padding:8px 12px;border-radius:8px;border:0;background:#fff;color:#1a1a1a"></select>
+      <button onclick="closeWrap()" style="font-size:13px;color:#fff;background:none;border:0.5px solid #666;border-radius:8px;padding:8px 14px;cursor:pointer">Cerrar</button>
+    </div>
+    <canvas id="wrap-canvas" width="1080" height="1920" style="width:100%;height:auto;border-radius:16px;background:#0f1a17"></canvas>
+    <button onclick="shareWrap()" style="width:100%;background:#1D9E75;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:16px">Compartir imagen</button>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -550,6 +565,7 @@ async function loadProfile(){
   const{data,error}=await sb.from('profiles').select('first_name').eq('id',currentUser.id).single();
   const greeting=document.getElementById('header-greeting');
   if(greeting)greeting.textContent=(data&&data.first_name)?`¡Hola ${data.first_name}!`:'¡Hola!';
+  window.profileName=(data&&data.first_name)||'';
 }
 
 async function loadFlights(){
@@ -884,6 +900,131 @@ function renderMap(){
   const draw=world=>{worldData=world;svg.selectAll('path').data(topojson.feature(world,world.objects.countries).features).join('path').attr('d',path).attr('fill',d=>{const n=d.properties&&d.properties.name?d.properties.name:'';return visited.has(n)?'#1D9E75':'#D3D1C7';}).attr('stroke','rgba(255,255,255,0.8)').attr('stroke-width','0.5').on('mousemove',function(event,d){const n=d.properties&&d.properties.name?d.properties.name:'desconocido';const iRect=container.closest('.map-wrap').getBoundingClientRect();tooltip.style.display='block';tooltip.style.left=(event.clientX-iRect.left+12)+'px';tooltip.style.top=(event.clientY-iRect.top-30)+'px';tooltip.innerHTML=`<span style="font-weight:600">${n}</span>${visited.has(n)?'<span style="margin-left:6px;color:#0F6E56;font-size:11px">✓</span>':''}`;}).on('mouseleave',()=>{tooltip.style.display='none';});};
   if(worldData)draw(worldData);else d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(draw);
   mapRendered=true;
+}
+
+
+/* ===== Wrap up ===== */
+function wrapYears(){return [...new Set(flights.filter(f=>f.date).map(f=>f.date.slice(0,4)))].sort().reverse();}
+function openWrap(){
+  const cur=String(new Date().getFullYear());
+  let ys=wrapYears();
+  if(!ys.length)ys=[cur];
+  const sel=document.getElementById('wrap-year');
+  sel.innerHTML=ys.map(y=>`<option value="${y}">Wrap up ${y}</option>`).join('');
+  sel.value=ys.includes(cur)?cur:ys[0];
+  document.getElementById('wrap-modal').style.display='block';
+  document.body.style.overflow='hidden';
+  drawWrap();
+}
+function closeWrap(){document.getElementById('wrap-modal').style.display='none';document.body.style.overflow='';}
+async function drawWrap(){
+  const year=document.getElementById('wrap-year').value;
+  const cv=document.getElementById('wrap-canvas'),ctx=cv.getContext('2d');
+  const W=1080,H=1920;
+  cv.width=W;cv.height=H;
+  if(!worldData){try{worldData=await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');}catch(e){}}
+  const fl=flights.filter(f=>f.date&&f.date.slice(0,4)===year);
+  const cnt=f=>f.tripType==='RT'?2:1;
+  const total=fl.reduce((s,f)=>s+cnt(f),0);
+  const km=fl.reduce((s,f)=>s+(f.km||0),0);
+  const airports=new Set();fl.forEach(f=>{if(f.origin)airports.add(f.origin);if(f.dest)airports.add(f.dest);});
+  const airlines=new Set(fl.map(f=>f.airline).filter(Boolean));
+  const countries=new Set(fl.map(f=>f.country).filter(Boolean));
+  const visitedNames=new Set([...countries].map(n=>COUNTRY_MAP[n]||n));
+  const destCount={};fl.forEach(f=>{if(f.dest)destCount[f.dest]=(destCount[f.dest]||0)+cnt(f);});
+  const topDest=Object.entries(destCount).sort((a,b)=>b[1]-a[1])[0];
+  const topDestName=topDest?((AIRPORTS[topDest[0]]&&AIRPORTS[topDest[0]].city)||topDest[0]):'—';
+  const byMonth=new Array(12).fill(0);fl.forEach(f=>{const m=parseInt(f.date.slice(5,7))-1;if(m>=0&&m<12)byMonth[m]+=cnt(f);});
+  const topMonth=total?MONTHS[byMonth.indexOf(Math.max(...byMonth))]:'—';
+  const hours=total?(km/830+total*0.35):0;
+  const timeStr=!total?'—':(hours>=24?`${Math.floor(hours/24)}d ${Math.round(hours%24)}h`:`${Math.round(hours)}h`);
+  const earth=(km/40075).toFixed(2);
+
+  // fondo
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1512');g.addColorStop(1,'#14342b');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const setLS=v=>{try{ctx.letterSpacing=v;}catch(e){}};
+  const FONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+
+  // encabezado
+  ctx.fillStyle='#7ef0c4';ctx.font=`600 32px ${FONT}`;setLS('6px');
+  ctx.fillText('TRACK MY FLIGHTS ✈',60,110);
+  ctx.fillStyle='#fff';ctx.font=`800 220px ${FONT}`;setLS('-4px');
+  ctx.fillText(year,52,330);
+  ctx.fillStyle='rgba(255,255,255,.7)';ctx.font=`700 70px ${FONT}`;setLS('16px');
+  ctx.fillText('WRAP UP',60,415);
+  setLS('0px');
+
+  // mapa
+  if(worldData){
+    const feats=topojson.feature(worldData,worldData.objects.countries).features.filter(ft=>!(ft.properties&&ft.properties.name==='Antarctica'));
+    const proj=d3.geoNaturalEarth1().fitExtent([[30,450],[1050,1020]],{type:'FeatureCollection',features:feats});
+    const path=d3.geoPath(proj,ctx);
+    feats.forEach(ft=>{
+      const n=ft.properties&&ft.properties.name?ft.properties.name:'';
+      ctx.beginPath();path(ft);
+      ctx.fillStyle=visitedNames.has(n)?'rgba(29,158,117,.85)':'rgba(255,255,255,.10)';
+      ctx.fill();
+    });
+    const seen=new Set();
+    ctx.lineWidth=3.5;ctx.strokeStyle='rgba(126,240,196,.75)';ctx.lineCap='round';
+    fl.forEach(f=>{
+      const a=AIRPORTS[f.origin],b=AIRPORTS[f.dest];if(!a||!b)return;
+      const k=[f.origin,f.dest].sort().join('-');if(seen.has(k))return;seen.add(k);
+      ctx.beginPath();path({type:'LineString',coordinates:[[a.lon,a.lat],[b.lon,b.lat]]});ctx.stroke();
+    });
+    airports.forEach(code=>{
+      const a=AIRPORTS[code];if(!a)return;
+      const pt=proj([a.lon,a.lat]);if(!pt)return;
+      ctx.beginPath();ctx.arc(pt[0],pt[1],8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='#14342b';ctx.stroke();
+    });
+  }
+
+  // helpers de texto
+  const label=(t,x,y)=>{ctx.fillStyle='rgba(255,255,255,.55)';ctx.font=`600 26px ${FONT}`;setLS('4px');ctx.fillText(t,x,y);setLS('0px');};
+  const value=(t,x,y,size,maxW)=>{
+    t=String(t);let s=size;ctx.fillStyle='#fff';
+    ctx.font=`800 ${s}px ${FONT}`;
+    while(ctx.measureText(t).width>maxW&&s>28){s-=2;ctx.font=`800 ${s}px ${FONT}`;}
+    ctx.fillText(t,x,y);
+  };
+  const km_=km.toLocaleString('es-MX');
+
+  // métricas
+  label('VUELOS',60,1105);       value(total,60,1215,120,440);
+  label('DISTANCIA',540,1105);   value(km_+' km',540,1215,120,480);
+  label('PAÍSES',60,1325);       value(countries.size,60,1415,84,300);
+  label('AEROPUERTOS',400,1325); value(airports.size,400,1415,84,300);
+  label('AEROLÍNEAS',740,1325);  value(airlines.size,740,1415,84,280);
+  label('DESTINO FAVORITO',60,1520); value(topDestName,60,1595,60,450);
+  label('MES MÁS ACTIVO',540,1520);  value(topMonth,540,1595,60,450);
+  label('TIEMPO EN EL AIRE (EST.)',60,1695); value(timeStr,60,1770,60,450);
+  label('VUELTAS A LA TIERRA',540,1695);     value(earth,540,1770,60,450);
+
+  // pie
+  ctx.fillStyle='rgba(255,255,255,.45)';ctx.font=`500 28px ${FONT}`;
+  ctx.fillText((window.profileName?window.profileName+' · ':'')+'Track My Flights',60,1868);
+
+  if(!total){
+    ctx.fillStyle='rgba(15,26,23,.78)';ctx.fillRect(0,450,W,570);
+    ctx.fillStyle='#fff';ctx.font=`700 44px ${FONT}`;ctx.textAlign='center';
+    ctx.fillText('Aún no hay vuelos en '+year,W/2,745);ctx.textAlign='left';
+  }
+}
+function shareWrap(){
+  const cv=document.getElementById('wrap-canvas');
+  const year=document.getElementById('wrap-year').value;
+  cv.toBlob(async blob=>{
+    if(!blob)return;
+    const file=new File([blob],`wrap-up-${year}.png`,{type:'image/png'});
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`Mi ${year} en vuelos`});return;}
+    }catch(e){if(e&&e.name==='AbortError')return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  },'image/png');
 }
 
 function showTab(id,el){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');if(id==='mapa'){setTimeout(renderMap,50);renderCountriesByContinent();}if(id==='estadisticas'){const year=new Date().getFullYear();const from=document.getElementById('s-date-from');const to=document.getElementById('s-date-to');if(!from.value&&!to.value){from.value=`${year}-01-01`;to.value=`${year}-12-31`;renderStats();}}}

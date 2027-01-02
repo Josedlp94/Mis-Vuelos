@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Track My Flights">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0f1a17">
 <meta name="version" content="2.0.0">
 <script src="https://unpkg.com/@supabase/supabase-js@2.39.3/dist/umd/supabase.js"></script>
 <link rel="manifest" href="/manifest.json">
@@ -15,7 +15,10 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh}
+html{background:#0f1a17}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 88% 12%,rgba(126,240,196,.5) 0,rgba(126,240,196,0) 42%),radial-gradient(circle at 6% 70%,rgba(29,158,117,.55) 0,rgba(29,158,117,0) 48%),linear-gradient(160deg,#0f1a17 0%,#14342b 100%)}
+body::after{content:'✈';position:fixed;right:-8px;top:96px;font-size:190px;line-height:1;color:#fff;opacity:.06;transform:rotate(-12deg);z-index:-1;pointer-events:none}
 .app{max-width:700px;margin:0 auto;padding:16px}
 .header{padding:24px 0 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
 .header-title{font-size:32px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:4px}
@@ -27,8 +30,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .section{display:none}.section.active{display:block}
 .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.card{background:#fff;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 20px rgba(0,0,0,0.04)}
-.metric{background:#fff;border-radius:16px;padding:16px 16px;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 4px 14px rgba(0,0,0,0.03)}
+.card{background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 20px rgba(0,0,0,0.04)}
+.metric{background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:16px 16px;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 4px 14px rgba(0,0,0,0.03)}
 .metric-label{font-size:11px;font-weight:600;color:#8a8a85;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
 .metric-val{font-size:24px;font-weight:800;letter-spacing:-.6px;color:#1a1a1a;line-height:1.1}
 .metric-sub{font-size:11px;color:#bbb;margin-top:4px}
@@ -87,12 +90,10 @@ input:focus{border-color:#1a1a1a}
 .tabs{box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
 .app{position:relative}
 .app>.header,.app>.tabs,.app>.section{position:relative;z-index:1}
-#hero-band{display:none;position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:var(--band-h,360px);background:radial-gradient(circle at 88% 30%,rgba(126,240,196,.55) 0,rgba(126,240,196,0) 42%),radial-gradient(circle at 8% 78%,rgba(29,158,117,.6) 0,rgba(29,158,117,0) 46%),linear-gradient(160deg,#0f1a17 0%,#14342b 100%);border-radius:0 0 32px 32px;overflow:hidden;z-index:0;pointer-events:none;box-shadow:0 12px 32px rgba(15,26,23,.22)}
-#hero-band::after{content:'✈';position:absolute;right:-8px;top:84px;font-size:190px;line-height:1;color:#fff;opacity:.07;transform:rotate(-12deg)}
-.hero-mode #hero-band{display:block}
 .hero-mode .header-title{color:#fff}
 .hero-mode .header-brand{color:rgba(255,255,255,.6)!important}
-.hero-mode .header-sub{display:none}
+.hero-mode .header-sub{color:rgba(255,255,255,.65)}
+.on-dash .header-sub{display:none}
 .hero-mode .btn-out{color:rgba(255,255,255,.75)!important;border-color:rgba(255,255,255,.25)!important}
 .hero-mode .tabs{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .hero-mode .tab{color:rgba(255,255,255,.7)}
@@ -103,15 +104,15 @@ input:focus{border-color:#1a1a1a}
 </style>
 </head>
 <body>
-<div id="auth-screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px;background:#f5f5f0">
-  <div style="width:100%;max-width:380px">
+<div id="auth-screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px">
+  <div style="width:100%;max-width:380px;background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.55);border-radius:24px;padding:32px 24px;box-shadow:0 12px 32px rgba(0,0,0,.25)">
     <div style="text-align:center;margin-bottom:32px">
       <img src="/icon-512.png" style="width:80px;height:80px;border-radius:24px;margin-bottom:16px">
       <div style="font-size:24px;font-weight:700;color:#1a1a1a">Track My Flights</div>
       <div style="font-size:13px;color:#999;margin-top:4px">Registra tus vuelos y países visitados</div>
     </div>
 
-    <div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,0.08)">
+    <div style="padding:8px 0 0">
       <div style="display:flex;gap:0;background:#f0f0ec;border-radius:12px;padding:4px;margin-bottom:20px">
         <button id="auth-tab-login" onclick="switchAuthTab('login')" style="flex:1;padding:8px 0;font-size:13px;font-weight:500;border:none;background:#1a1a1a;border-radius:8px;cursor:pointer;color:#fff;text-align:center">Iniciar sesión</button>
         <button id="auth-tab-register" onclick="switchAuthTab('register')" style="flex:1;padding:8px 0;font-size:13px;font-weight:500;border:none;background:none;border-radius:8px;cursor:pointer;color:#999;text-align:center">Registrarse</button>
@@ -150,7 +151,7 @@ input:focus{border-color:#1a1a1a}
   </div>
 </div>
 
-<div id="auth-loading" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#f5f5f0;display:flex;align-items:center;justify-content:center;z-index:100">
+<div id="auth-loading" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0f1a17;color:#fff;display:flex;align-items:center;justify-content:center;z-index:100">
   <div style="text-align:center">
     <div style="width:32px;height:32px;border:3px solid #e5e5e0;border-top-color:#1a1a1a;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px"></div>
     <div style="font-size:13px;color:#999">Cargando...</div>
@@ -159,7 +160,6 @@ input:focus{border-color:#1a1a1a}
 
 <div id="main-app" style="display:none">
 <div class="app">
-  <div id="hero-band"></div>
   <div class="header">
     <div>
       <div class="header-brand" style="font-size:13px;font-weight:500;color:#999">Track My Flights ✈</div>
@@ -1052,7 +1052,7 @@ function shareWrap(){
   },'image/png');
 }
 
-function updateHeroBand(){const app=document.querySelector('.app');const tab=document.getElementById('tab-dashboard');if(!app||!tab)return;const on=tab.classList.contains('active');app.classList.toggle('hero-mode',on);if(on){const h=document.querySelector('.hero');const a=app.getBoundingClientRect().top;const b=h.getBoundingClientRect().bottom;if(b>0)app.style.setProperty('--band-h',(b-a+16)+'px');}}
+function updateHeroBand(){const app=document.querySelector('.app');const tab=document.getElementById('tab-dashboard');if(!app||!tab)return;app.classList.add('hero-mode');app.classList.toggle('on-dash',tab.classList.contains('active'));}
 function showTab(id,el){setTimeout(updateHeroBand,0);document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');if(id==='mapa'){setTimeout(renderMap,50);renderCountriesByContinent();}if(id==='estadisticas'){const year=new Date().getFullYear();const from=document.getElementById('s-date-from');const to=document.getElementById('s-date-to');if(!from.value&&!to.value){from.value=`${year}-01-01`;to.value=`${year}-12-31`;renderStats();}}}
 
 load();

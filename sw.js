@@ -1,4 +1,4 @@
-const CACHE = 'tmf-v2.11.0';
+const CACHE = 'tmf-v2.12.0';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {

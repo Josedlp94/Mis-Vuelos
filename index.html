@@ -14,10 +14,11 @@
 <title>Track My Flights</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh}
 .app{max-width:700px;margin:0 auto;padding:16px}
 .header{padding:24px 0 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
-.header-title{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:4px}
+.header-title{font-size:32px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:4px}
 .header-sub{font-size:13px;color:#8a8a85;margin-top:8px}
 .tabs{display:flex;gap:4px;margin-bottom:20px;background:#e5e5e0;border-radius:12px;padding:4px;overflow-x:auto;justify-content:center}
 .tab{padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:#666;border-radius:8px;white-space:nowrap;transition:all .15s;flex-shrink:0}
@@ -29,14 +30,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .card{background:#fff;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 6px 20px rgba(0,0,0,0.04)}
 .metric{background:#fff;border-radius:16px;padding:16px 16px;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 4px 14px rgba(0,0,0,0.03)}
 .metric-label{font-size:11px;font-weight:600;color:#8a8a85;margin-bottom:8px;text-transform:uppercase;letter-spacing:.7px}
-.metric-val{font-size:26px;font-weight:800;letter-spacing:-.6px;color:#1a1a1a;line-height:1.1}
-.metric-sub{font-size:10px;color:#bbb;margin-top:4px}
-h3{font-size:18px;font-weight:800;letter-spacing:-.3px;margin-bottom:16px;color:#1a1a1a}
+.metric-val{font-size:24px;font-weight:800;letter-spacing:-.6px;color:#1a1a1a;line-height:1.1}
+.metric-sub{font-size:11px;color:#bbb;margin-top:4px}
+h3{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:16px;color:#1a1a1a}
 h4{font-size:13px;font-weight:600;margin-bottom:12px;color:#555}
 label{font-size:13px;color:#666;display:block;margin-bottom:4px;margin-top:8px}
-input{width:100%;font-size:14px;padding:12px 16px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;transition:border .15s;-webkit-appearance:none}
+input{width:100%;font-size:13px;padding:12px 16px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;transition:border .15s;-webkit-appearance:none}
 input:focus{border-color:#1a1a1a}
-.btn{padding:12px 16px;font-size:14px;font-weight:500;border:1.5px solid #e5e5e0;border-radius:12px;cursor:pointer;background:#fff;color:#1a1a1a;transition:all .15s;width:100%}
+.btn{padding:12px 16px;font-size:13px;font-weight:500;border:1.5px solid #e5e5e0;border-radius:12px;cursor:pointer;background:#fff;color:#1a1a1a;transition:all .15s;width:100%}
 .btn:active{opacity:.7;transform:scale(0.98)}
 .btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:700}
 .flight-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0ec;font-size:13px}
@@ -53,8 +54,8 @@ input:focus{border-color:#1a1a1a}
 .milestone.next{border-color:#f0a500;background:#fffbeb}
 .milestone.next .m-title{color:#b45309}
 .continent-section{margin-bottom:16px}
-.continent-header{font-size:12px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f0f0ec}
-.del{color:#ccc;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0;padding:4px 4px}
+.continent-header{font-size:13px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f0f0ec}
+.del{color:#ccc;cursor:pointer;font-size:20px;line-height:1;flex-shrink:0;padding:4px 4px}
 .del:active{color:#e24b4a}
 .year-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
 .year-label{width:36px;color:#999;flex-shrink:0}
@@ -74,16 +75,30 @@ input:focus{border-color:#1a1a1a}
 .suggest-item:active{background:#f5f5f0}
 .suggest-code{font-size:11px;color:#999;font-weight:600;width:36px;flex-shrink:0}
 #world-map path{cursor:pointer}
-.map-tooltip{position:absolute;background:#fff;border:1px solid #e5e5e0;border-radius:8px;padding:8px 8px;font-size:12px;pointer-events:none;display:none;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.map-tooltip{position:absolute;background:#fff;border:1px solid #e5e5e0;border-radius:8px;padding:8px 8px;font-size:13px;pointer-events:none;display:none;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
 .map-wrap{position:relative}
 .hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#0f1a17 0%,#14342b 100%);color:#fff;border-radius:24px;padding:32px 24px 24px;margin-bottom:16px;box-shadow:0 10px 30px rgba(15,26,23,.25)}
 .hero::after{content:'✈';position:absolute;right:-6px;top:6px;font-size:150px;line-height:1;color:#fff;opacity:.07;transform:rotate(-12deg);pointer-events:none}
-.hero-label{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7ef0c4}
+.hero-label{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7ef0c4}
 .hero-val{font-size:76px;font-weight:800;letter-spacing:-3px;line-height:1;margin:8px 0 20px}
 .hero-row{display:grid;grid-template-columns:.8fr 1.15fr 1.25fr;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
-.hero-sv{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.hero-sv{font-size:24px;font-weight:700;letter-spacing:-.4px}
 .hero-sl{white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
 .tabs{box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+.app{position:relative}
+.app>.header,.app>.tabs,.app>.section{position:relative;z-index:1}
+#hero-band{display:none;position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:var(--band-h,360px);background:radial-gradient(circle at 88% 30%,rgba(126,240,196,.55) 0,rgba(126,240,196,0) 42%),radial-gradient(circle at 8% 78%,rgba(29,158,117,.6) 0,rgba(29,158,117,0) 46%),linear-gradient(160deg,#0f1a17 0%,#14342b 100%);border-radius:0 0 32px 32px;overflow:hidden;z-index:0;pointer-events:none;box-shadow:0 12px 32px rgba(15,26,23,.22)}
+#hero-band::after{content:'✈';position:absolute;right:-8px;top:84px;font-size:190px;line-height:1;color:#fff;opacity:.07;transform:rotate(-12deg)}
+.hero-mode #hero-band{display:block}
+.hero-mode .header-title{color:#fff}
+.hero-mode .header-brand{color:rgba(255,255,255,.6)!important}
+.hero-mode .header-sub{display:none}
+.hero-mode .btn-out{color:rgba(255,255,255,.75)!important;border-color:rgba(255,255,255,.25)!important}
+.hero-mode .tabs{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hero-mode .tab{color:rgba(255,255,255,.7)}
+.hero-mode .tab.active{background:#fff;color:#1a1a1a}
+.hero-mode .hero{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:24px;margin-bottom:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 32px rgba(0,0,0,.25)}
+.hero-mode .hero::after{display:none}
 .tab.active{font-weight:700}
 </style>
 </head>
@@ -92,7 +107,7 @@ input:focus{border-color:#1a1a1a}
   <div style="width:100%;max-width:380px">
     <div style="text-align:center;margin-bottom:32px">
       <img src="/icon-512.png" style="width:80px;height:80px;border-radius:24px;margin-bottom:16px">
-      <div style="font-size:22px;font-weight:700;color:#1a1a1a">Track My Flights</div>
+      <div style="font-size:24px;font-weight:700;color:#1a1a1a">Track My Flights</div>
       <div style="font-size:13px;color:#999;margin-top:4px">Registra tus vuelos y países visitados</div>
     </div>
 
@@ -102,33 +117,33 @@ input:focus{border-color:#1a1a1a}
         <button id="auth-tab-register" onclick="switchAuthTab('register')" style="flex:1;padding:8px 0;font-size:13px;font-weight:500;border:none;background:none;border-radius:8px;cursor:pointer;color:#999;text-align:center">Registrarse</button>
       </div>
 
-      <div id="auth-error" style="display:none;background:#fef2f2;color:#E24B4A;font-size:12px;padding:8px 12px;border-radius:8px;margin-bottom:12px;text-align:center"></div>
-      <div id="auth-success" style="display:none;background:#f0fdf8;color:#0F6E56;font-size:12px;padding:8px 12px;border-radius:8px;margin-bottom:12px;text-align:center"></div>
+      <div id="auth-error" style="display:none;background:#fef2f2;color:#E24B4A;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px;text-align:center"></div>
+      <div id="auth-success" style="display:none;background:#f0fdf8;color:#0F6E56;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px;text-align:center"></div>
 
       <div id="register-name-fields" style="display:none">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
           <div>
             <label style="font-size:13px;color:#666;display:block;margin-bottom:4px">Nombre</label>
-            <input id="auth-firstname" type="text" placeholder="Elvis" style="width:100%;font-size:14px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
+            <input id="auth-firstname" type="text" placeholder="Elvis" style="width:100%;font-size:13px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
           </div>
           <div>
             <label style="font-size:13px;color:#666;display:block;margin-bottom:4px">Apellido</label>
-            <input id="auth-lastname" type="text" placeholder="Tec" style="width:100%;font-size:14px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
+            <input id="auth-lastname" type="text" placeholder="Tec" style="width:100%;font-size:13px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
           </div>
         </div>
       </div>
       <div style="margin-bottom:12px">
         <label style="font-size:13px;color:#666;display:block;margin-bottom:4px">Email</label>
-        <input id="auth-email" type="email" placeholder="tu@email.com" style="width:100%;font-size:14px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
+        <input id="auth-email" type="email" placeholder="tu@email.com" style="width:100%;font-size:13px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
       </div>
       <div style="margin-bottom:20px">
         <label style="font-size:13px;color:#666;display:block;margin-bottom:4px">Contraseña</label>
-        <input id="auth-password" type="password" placeholder="mínimo 6 caracteres" style="width:100%;font-size:14px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
+        <input id="auth-password" type="password" placeholder="mínimo 6 caracteres" style="width:100%;font-size:13px;padding:8px 12px;border:1.5px solid #e5e5e0;border-radius:12px;background:#fff;color:#1a1a1a;outline:none;-webkit-appearance:none">
       </div>
 
-      <button id="auth-btn" onclick="handleAuth()" style="width:100%;padding:12px;font-size:14px;font-weight:600;border:none;background:#1a1a1a;color:#fff;border-radius:12px;cursor:pointer">Iniciar sesión</button>
+      <button id="auth-btn" onclick="handleAuth()" style="width:100%;padding:12px;font-size:13px;font-weight:600;border:none;background:#1a1a1a;color:#fff;border-radius:12px;cursor:pointer">Iniciar sesión</button>
 
-      <div id="auth-confirm-msg" style="display:none;margin-top:12px;font-size:12px;color:#999;text-align:center">
+      <div id="auth-confirm-msg" style="display:none;margin-top:12px;font-size:13px;color:#999;text-align:center">
         Revisa tu bandeja de entrada y la carpeta de <strong>spam</strong> para confirmar tu cuenta antes de iniciar sesión.
       </div>
     </div>
@@ -144,13 +159,14 @@ input:focus{border-color:#1a1a1a}
 
 <div id="main-app" style="display:none">
 <div class="app">
+  <div id="hero-band"></div>
   <div class="header">
     <div>
-      <div style="font-size:13px;font-weight:500;color:#999">Track My Flights ✈</div>
+      <div class="header-brand" style="font-size:13px;font-weight:500;color:#999">Track My Flights ✈</div>
       <div class="header-title" id="header-greeting">¡Hola!</div>
       <div class="header-sub" id="header-sub">0 vuelos · 0 países · 0 km</div>
     </div>
-    <button onclick="handleLogout()" style="font-size:12px;color:#999;background:none;border:0.5px solid #e5e5e0;border-radius:8px;padding:4px 8px;cursor:pointer">Salir</button>
+    <button class="btn-out" onclick="handleLogout()" style="font-size:13px;color:#999;background:none;border:0.5px solid #e5e5e0;border-radius:8px;padding:4px 8px;cursor:pointer">Salir</button>
   </div>
 
   <div class="tabs">
@@ -172,14 +188,14 @@ input:focus{border-color:#1a1a1a}
       </div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;margin-bottom:16px;border-radius:16px;background:linear-gradient(135deg,#eafaf3 0%,#f6fdf9 100%);border:1.5px solid #b9e6d3;box-shadow:0 4px 16px rgba(29,158,117,.12)">
-      <div><div style="font-size:16px;font-weight:800;letter-spacing:-.2px">Wrap up</div><div style="font-size:12px;color:#5c7a6e;margin-top:4px">Tu año en vuelos, listo para compartir</div></div>
-      <button onclick="openWrap()" style="background:#1a1a1a;color:#fff;border:0;border-radius:12px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)">Ver wrap up</button>
+      <div><div style="font-size:16px;font-weight:800;letter-spacing:-.2px">Wrap up</div><div style="font-size:13px;color:#5c7a6e;margin-top:4px">Tu año en vuelos, listo para compartir</div></div>
+      <button onclick="openWrap()" style="background:#1a1a1a;color:#fff;border:0;border-radius:12px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)">Ver wrap up</button>
     </div>
     <div class="card"><h3>Próximo logro</h3><div id="next-milestone-dash"><div class="empty" style="padding:8px">agrega vuelos para ver tu progreso</div></div></div>
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
         <h3 style="margin:0">Mis vuelos</h3>
-        <div style="font-size:12px;color:#999" id="mv-count-dash"></div>
+        <div style="font-size:13px;color:#999" id="mv-count-dash"></div>
       </div>
       <div id="flights-list-dashboard"></div>
     </div>
@@ -189,7 +205,7 @@ input:focus{border-color:#1a1a1a}
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
         <h3 style="margin:0">Países visitados</h3>
-        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#999">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#999">
           <span style="display:flex;align-items:center;gap:4px"><span style="width:11px;height:11px;background:#1D9E75;border-radius:4px;display:inline-block"></span>Visitado</span>
           <span style="display:flex;align-items:center;gap:4px"><span style="width:11px;height:11px;background:#D3D1C7;border-radius:4px;display:inline-block"></span>No visitado</span>
         </div>
@@ -238,16 +254,16 @@ input:focus{border-color:#1a1a1a}
       </div>
       <div><label>País visitado</label><input id="f-country" placeholder="España"></div>
       <button class="btn btn-primary" style="margin-top:16px" onclick="addFlight()">Agregar vuelo</button>
-      <div id="form-error" style="display:none;margin-top:8px;font-size:12px;color:#E24B4A;text-align:center">Recuerda llenar todos los datos de tu vuelo</div>
+      <div id="form-error" style="display:none;margin-top:8px;font-size:13px;color:#E24B4A;text-align:center">Recuerda llenar todos los datos de tu vuelo</div>
     </div>
   </div>
 
     <div class="section" id="tab-gamification">
     <div class="card">
       <h3>Distancia total</h3>
-      <div style="font-size:30px;font-weight:700;margin-bottom:8px" id="g-km-big">0 km</div>
+      <div style="font-size:32px;font-weight:700;margin-bottom:8px" id="g-km-big">0 km</div>
       <div class="progress-bar"><div class="progress-fill" id="g-progress" style="width:0%"></div></div>
-      <div style="font-size:12px;color:#999;margin-top:4px" id="g-next-label">siguiente logro: —</div>
+      <div style="font-size:13px;color:#999;margin-top:4px" id="g-next-label">siguiente logro: —</div>
     </div>
 
     <div class="card">
@@ -265,13 +281,13 @@ input:focus{border-color:#1a1a1a}
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <h3 style="margin:0">Período de análisis</h3>
-        <button class="btn" style="width:auto;padding:4px 12px;font-size:12px" onclick="clearDateFilter()">ver todo</button>
+        <button class="btn" style="width:auto;padding:4px 12px;font-size:13px" onclick="clearDateFilter()">ver todo</button>
       </div>
       <div class="form-row" style="margin-top:8px">
         <div><label>Desde</label><input type="date" id="s-date-from" onchange="renderStats()"></div>
         <div><label>Hasta</label><input type="date" id="s-date-to" onchange="renderStats()"></div>
       </div>
-      <div style="font-size:12px;color:#999;margin-top:8px" id="s-filter-label">mostrando todos los vuelos</div>
+      <div style="font-size:13px;color:#999;margin-top:8px" id="s-filter-label">mostrando todos los vuelos</div>
     </div>
     <div class="grid2" style="margin-bottom:12px">
       <div class="metric"><div class="metric-label">vuelos del periodo</div><div class="metric-val" id="s-total-period">—</div></div>
@@ -290,11 +306,11 @@ input:focus{border-color:#1a1a1a}
 <div id="wrap-modal" style="display:none;position:fixed;inset:0;background:rgba(10,15,13,.94);z-index:1000;overflow:auto;padding:16px">
   <div style="max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px;align-items:center">
     <div style="display:flex;gap:8px;width:100%;align-items:center;justify-content:space-between">
-      <select id="wrap-year" onchange="drawWrap()" style="font-size:14px;padding:8px 12px;border-radius:8px;border:0;background:#fff;color:#1a1a1a"></select>
+      <select id="wrap-year" onchange="drawWrap()" style="font-size:13px;padding:8px 12px;border-radius:8px;border:0;background:#fff;color:#1a1a1a"></select>
       <button onclick="closeWrap()" style="font-size:13px;color:#fff;background:none;border:0.5px solid #666;border-radius:8px;padding:8px 16px;cursor:pointer">Cerrar</button>
     </div>
     <canvas id="wrap-canvas" width="1080" height="1920" style="width:100%;height:auto;border-radius:16px;background:#0f1a17"></canvas>
-    <button onclick="shareWrap()" style="width:100%;background:#1D9E75;color:#fff;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:16px">Compartir imagen</button>
+    <button onclick="shareWrap()" style="width:100%;background:#1D9E75;color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:16px">Compartir imagen</button>
   </div>
 </div>
 
@@ -446,7 +462,7 @@ function showSuggest(field,val){const list=document.getElementById('suggest-'+fi
 function hideSuggest(field){document.getElementById('suggest-'+field).style.display='none';}
 function selectAirport(field,code){const a=AIRPORTS[code];document.getElementById('f-'+field).value=`${a.city} (${code})`;hideSuggest(field);if(field==='origin')selectedOrigin=code;else selectedDest=code;if(selectedOrigin&&selectedDest)calcDistance();}
 
-function calcDistance(){const o=AIRPORTS[selectedOrigin],d=AIRPORTS[selectedDest];if(!o||!d)return;const km=haversine(o.lat,o.lon,d.lat,d.lon);currentAutoKm=km;const box=document.getElementById('dist-box');box.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0"><circle cx="8" cy="8" r="7" stroke="#1D9E75" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1"><div style="font-size:11px;color:#999">${o.city} (${selectedOrigin}) → ${d.city} (${selectedDest})</div><div style="font-size:16px;font-weight:600;margin-top:4px">${km.toLocaleString()} km</div></div><button class="btn" style="width:auto;padding:4px 8px;font-size:12px" onclick="showManualKm()">editar</button>`;if(!document.getElementById('f-country').value&&d.country)document.getElementById('f-country').value=d.country;}
+function calcDistance(){const o=AIRPORTS[selectedOrigin],d=AIRPORTS[selectedDest];if(!o||!d)return;const km=haversine(o.lat,o.lon,d.lat,d.lon);currentAutoKm=km;const box=document.getElementById('dist-box');box.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0"><circle cx="8" cy="8" r="7" stroke="#1D9E75" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1"><div style="font-size:11px;color:#999">${o.city} (${selectedOrigin}) → ${d.city} (${selectedDest})</div><div style="font-size:16px;font-weight:600;margin-top:4px">${km.toLocaleString()} km</div></div><button class="btn" style="width:auto;padding:4px 8px;font-size:13px" onclick="showManualKm()">editar</button>`;if(!document.getElementById('f-country').value&&d.country)document.getElementById('f-country').value=d.country;}
 function showManualKm(){const box=document.getElementById('dist-box');box.innerHTML=`<span style="font-size:13px;color:#666;white-space:nowrap">distancia (km):</span><input type="number" id="f-km-manual" placeholder="ej. 2600" value="${currentAutoKm||''}" style="width:130px;flex-shrink:0" oninput="currentAutoKm=parseInt(this.value)||0">`;const inp=document.getElementById('f-km-manual');if(inp)inp.focus();}
 
 
@@ -681,8 +697,8 @@ function render(){
   renderDashboardFlights();renderCountriesByContinent();renderGamification();renderStats();
 }
 
-function renderRecent(){const el=document.getElementById('recent-flights');if(!flights.length){el.innerHTML='<div class="empty">aún no hay vuelos</div>';return;}el.innerHTML=flights.slice(0,5).map(f=>`<div class="flight-row"><div class="route">${f.origin} → ${f.dest}</div><div style="font-size:12px;color:#999;white-space:nowrap">${f.date}</div>${f.km?`<div class="tag">${f.km.toLocaleString()} km</div>`:''}</div>`).join('');}
-function renderFlightsList(){const el=document.getElementById('flights-list');if(!flights.length){el.innerHTML='<div class="empty">agrega tu primer vuelo arriba</div>';return;}el.innerHTML=flights.map(f=>`<div class="flight-row"><div style="flex:1;min-width:0"><div class="route">${f.origin} → ${f.dest}</div><div style="font-size:11px;color:#999;margin-top:4px">${f.date}${f.airline?' · '+f.airline:''}</div></div>${f.country?`<span class="badge-country">${f.country}</span>`:''} <span style="font-size:10px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:600;white-space:nowrap">${f.tripType||'OW'}</span>
+function renderRecent(){const el=document.getElementById('recent-flights');if(!flights.length){el.innerHTML='<div class="empty">aún no hay vuelos</div>';return;}el.innerHTML=flights.slice(0,5).map(f=>`<div class="flight-row"><div class="route">${f.origin} → ${f.dest}</div><div style="font-size:13px;color:#999;white-space:nowrap">${f.date}</div>${f.km?`<div class="tag">${f.km.toLocaleString()} km</div>`:''}</div>`).join('');}
+function renderFlightsList(){const el=document.getElementById('flights-list');if(!flights.length){el.innerHTML='<div class="empty">agrega tu primer vuelo arriba</div>';return;}el.innerHTML=flights.map(f=>`<div class="flight-row"><div style="flex:1;min-width:0"><div class="route">${f.origin} → ${f.dest}</div><div style="font-size:11px;color:#999;margin-top:4px">${f.date}${f.airline?' · '+f.airline:''}</div></div>${f.country?`<span class="badge-country">${f.country}</span>`:''} <span style="font-size:11px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:600;white-space:nowrap">${f.tripType||'OW'}</span>
     ${f.km?`<div class="tag">${f.km.toLocaleString()} km</div>`:''}<span class="del" onclick="deleteFlight(${f.id})">×</span></div>`).join('');}
 function renderCountries(){const el=document.getElementById('countries-list');const set=new Set(flights.map(f=>f.country).filter(Boolean));if(!set.size){el.innerHTML='<div class="empty" style="width:100%">los países aparecen al registrar vuelos</div>';return;}el.innerHTML=[...set].sort().map(c=>`<span class="badge-country">${c}</span>`).join('');}
 
@@ -859,12 +875,12 @@ function renderDashboardFlights(){
     return `
     <div style="padding:16px 0;border-bottom:1px solid #f0f0ec;display:flex;align-items:center;gap:12px">
       <div style="flex:1;min-width:0">
-        <div style="font-weight:800;font-size:17px;letter-spacing:-.3px">${f.origin} <span style="color:#b5b5ae;font-weight:500">→</span> ${f.dest}</div>
-        <div style="font-size:12px;color:#8a8a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta}</div>
+        <div style="font-weight:800;font-size:16px;letter-spacing:-.3px">${f.origin} <span style="color:#b5b5ae;font-weight:500">→</span> ${f.dest}</div>
+        <div style="font-size:13px;color:#8a8a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${meta}</div>
       </div>
       <div style="text-align:right;flex-shrink:0">
-        ${f.km?`<div style="font-size:14px;font-weight:700">${f.km.toLocaleString()} <span style="font-size:11px;font-weight:600;color:#8a8a85">km</span></div>`:''}
-        <span style="display:inline-block;margin-top:4px;font-size:10px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:700;letter-spacing:.4px">${f.tripType||'OW'}</span>
+        ${f.km?`<div style="font-size:13px;font-weight:700">${f.km.toLocaleString()} <span style="font-size:11px;font-weight:600;color:#8a8a85">km</span></div>`:''}
+        <span style="display:inline-block;margin-top:4px;font-size:11px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:700;letter-spacing:.4px">${f.tripType||'OW'}</span>
       </div>
       <span style="color:#ccc;cursor:pointer;font-size:20px;flex-shrink:0;padding:4px 4px" onclick="deleteFlight(${f.id})">×</span>
     </div>`;}).join('');
@@ -880,17 +896,17 @@ function renderFlightsFullList(){
     <div style="padding:12px 0;border-bottom:1px solid #f0f0ec;display:flex;align-items:flex-start;gap:8px">
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-weight:600;font-size:14px">${f.origin} → ${f.dest}</span>
-          <span style="font-size:10px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:600">${f.tripType||'OW'}</span>
+          <span style="font-weight:600;font-size:13px">${f.origin} → ${f.dest}</span>
+          <span style="font-size:11px;padding:4px 8px;border-radius:8px;background:${f.tripType==='RT'?'#e8f4fe':'#f0fdf8'};color:${f.tripType==='RT'?'#1a6bbf':'#0F6E56'};font-weight:600">${f.tripType||'OW'}</span>
         </div>
         <div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">
-          <span style="font-size:12px;color:#999">📅 ${f.date}</span>
-          ${f.airline?`<span style="font-size:12px;color:#999">✈ ${f.airline}</span>`:''}
-          ${f.country?`<span style="font-size:12px;color:#999">📍 ${f.country}</span>`:''}
-          ${f.km?`<span style="font-size:12px;color:#1a6bbf;font-weight:500">${f.km.toLocaleString()} km</span>`:''}
+          <span style="font-size:13px;color:#999">📅 ${f.date}</span>
+          ${f.airline?`<span style="font-size:13px;color:#999">✈ ${f.airline}</span>`:''}
+          ${f.country?`<span style="font-size:13px;color:#999">📍 ${f.country}</span>`:''}
+          ${f.km?`<span style="font-size:13px;color:#1a6bbf;font-weight:500">${f.km.toLocaleString()} km</span>`:''}
         </div>
       </div>
-      <span style="color:#ccc;cursor:pointer;font-size:18px;flex-shrink:0;padding:4px 4px" onclick="deleteFlight(${f.id})">×</span>
+      <span style="color:#ccc;cursor:pointer;font-size:20px;flex-shrink:0;padding:4px 4px" onclick="deleteFlight(${f.id})">×</span>
     </div>`).join('');
 }
 
@@ -1036,9 +1052,13 @@ function shareWrap(){
   },'image/png');
 }
 
-function showTab(id,el){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');if(id==='mapa'){setTimeout(renderMap,50);renderCountriesByContinent();}if(id==='estadisticas'){const year=new Date().getFullYear();const from=document.getElementById('s-date-from');const to=document.getElementById('s-date-to');if(!from.value&&!to.value){from.value=`${year}-01-01`;to.value=`${year}-12-31`;renderStats();}}}
+function updateHeroBand(){const app=document.querySelector('.app');const tab=document.getElementById('tab-dashboard');if(!app||!tab)return;const on=tab.classList.contains('active');app.classList.toggle('hero-mode',on);if(on){const h=document.querySelector('.hero');const a=app.getBoundingClientRect().top;const b=h.getBoundingClientRect().bottom;if(b>0)app.style.setProperty('--band-h',(b-a+16)+'px');}}
+function showTab(id,el){setTimeout(updateHeroBand,0);document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');el.classList.add('active');if(id==='mapa'){setTimeout(renderMap,50);renderCountriesByContinent();}if(id==='estadisticas'){const year=new Date().getFullYear();const from=document.getElementById('s-date-from');const to=document.getElementById('s-date-to');if(!from.value&&!to.value){from.value=`${year}-01-01`;to.value=`${year}-12-31`;renderStats();}}}
 
 load();
+window.addEventListener('resize',updateHeroBand);
+if(window.ResizeObserver){new ResizeObserver(updateHeroBand).observe(document.querySelector('.hero'));}
+updateHeroBand();
 
 // Close main-app wrapper
 document.addEventListener('DOMContentLoaded', () => {

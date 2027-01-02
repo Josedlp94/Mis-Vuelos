@@ -38,7 +38,7 @@ input{width:100%;font-size:14px;padding:10px 12px;border:1.5px solid #e5e5e0;bor
 input:focus{border-color:#1a1a1a}
 .btn{padding:10px 18px;font-size:14px;font-weight:500;border:1.5px solid #e5e5e0;border-radius:10px;cursor:pointer;background:#fff;color:#1a1a1a;transition:all .15s;width:100%}
 .btn:active{opacity:.7;transform:scale(0.98)}
-.btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:700}
 .flight-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0ec;font-size:13px}
 .flight-row:last-child{border-bottom:none}
 .route{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -171,9 +171,9 @@ input:focus{border-color:#1a1a1a}
         <div><div class="hero-sv" id="d-earth">0</div><div class="hero-sl" title="40,075 km cada una">Vueltas Tierra</div></div>
       </div>
     </div>
-    <div onclick="openWrap()" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:14px;border-radius:16px;border:1.5px dashed #c9cfc9;cursor:pointer">
-      <div><div style="font-size:15px;font-weight:700">Wrap up</div><div style="font-size:12px;color:#8a8a85;margin-top:2px">Tu año en vuelos, listo para compartir</div></div>
-      <span style="font-size:13px;font-weight:700;color:#0F6E56;white-space:nowrap">Ver →</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,#eafaf3 0%,#f6fdf9 100%);border:1.5px solid #b9e6d3;box-shadow:0 4px 16px rgba(29,158,117,.12)">
+      <div><div style="font-size:16px;font-weight:800;letter-spacing:-.2px">Wrap up</div><div style="font-size:12px;color:#5c7a6e;margin-top:2px">Tu año en vuelos, listo para compartir</div></div>
+      <button onclick="openWrap()" style="background:#1a1a1a;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)">Ver wrap up</button>
     </div>
     <div class="card"><h3>Próximo logro</h3><div id="next-milestone-dash"><div class="empty" style="padding:.5rem">agrega vuelos para ver tu progreso</div></div></div>
     <div class="card">
@@ -811,7 +811,7 @@ function renderStats(){
     const ta=Object.entries(airlines).sort((a,b)=>b[1]-a[1])[0];
     document.getElementById('s-airline').textContent=ta?ta[0]:'—';
     const td=Object.entries(dests).sort((a,b)=>b[1]-a[1])[0];
-    document.getElementById('s-top-dest').textContent=td?td[0]:'—';
+    document.getElementById('s-top-dest').textContent=td?((AIRPORTS[td[0]]&&AIRPORTS[td[0]].city)||td[0]):'—';
   }
 
   // historical charts — always use ALL flights
